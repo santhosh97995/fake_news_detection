@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Project - Fake News Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="nav-brand">
+                <span class="brand-badge">ML</span>
+                <span>Fake News Detector</span>
+            </a>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('about') }}" class="nav-link active">About Project</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h1>About the Project</h1>
+            <p class="subtitle">
+                Technical overview, Machine Learning pipeline, evaluation metrics, and architecture
+                for the BTech CSE Mini Project.
+            </p>
+        </section>
+
+        {% if metrics and metrics.logistic_regression %}
+        <section class="card">
+            <h2>Model Evaluation Metrics (Test Split)</h2>
+            <p class="section-desc">
+                Evaluated on {{ metrics.test_size }} test samples out of {{ metrics.dataset_size }} labeled news articles.
+            </p>
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <span class="metric-value">{{ metrics.logistic_regression.accuracy }}%</span>
+                    <span class="metric-name">Accuracy</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-value">{{ metrics.logistic_regression.precision }}%</span>
+                    <span class="metric-name">Precision</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-value">{{ metrics.logistic_regression.recall }}%</span>
+                    <span class="metric-name">Recall</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-value">{{ metrics.logistic_regression.f1_score }}%</span>
+                    <span class="metric-name">F1-Score</span>
+                </div>
+            </div>
+            {% if metrics.naive_bayes %}
+            <p class="comparison-note">
+                <strong>Comparison Model (Multinomial Naive Bayes):</strong>
+                Accuracy {{ metrics.naive_bayes.accuracy }}% &middot; F1-Score {{ metrics.naive_bayes.f1_score }}%
+            </p>
+            {% endif %}
+        </section>
+        {% endif %}
+
+        <section class="card">
+            <h2>1. Project Abstract</h2>
+            <p>
+                With the rapid growth of social media and online news portals, misinformation and fake news spread
+                faster than ever. This project implements an automated <strong>Fake News Detection System</strong>
+                using Natural Language Processing (NLP) and supervised Machine Learning. News text is cleaned,
+                converted into numerical features via <strong>TF-IDF Vectorization</strong>, and classified as
+                <strong>REAL</strong> or <strong>FAKE</strong> using a trained <strong>Logistic Regression</strong>
+                model deployed through a responsive Python Flask web application.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>2. Objectives &amp; Methodology</h2>
+            <ul class="about-list">
+                <li><strong>Text Preprocessing:</strong> Lowercasing, URL/HTML/number stripping, punctuation removal, and NLTK stop-word filtering.</li>
+                <li><strong>Feature Extraction:</strong> Term Frequency-Inverse Document Frequency (TF-IDF) with unigrams and bigrams.</li>
+                <li><strong>Classification &amp; Persistence:</strong> Training Logistic Regression (and comparing Multinomial Naive Bayes), then serializing artifacts with Pickle (<code>model.pkl</code>, <code>vectorizer.pkl</code>).</li>
+                <li><strong>Web Deployment:</strong> Serving real-time predictions with confidence percentages and SQLite prediction logging in Flask.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>3. System Architecture</h2>
+            <div class="arch-flow">
+                <div class="arch-step">User Input (Web UI)</div>
+                <div class="arch-arrow">&rarr;</div>
+                <div class="arch-step">Flask API (<code>/predict</code>)</div>
+                <div class="arch-arrow">&rarr;</div>
+                <div class="arch-step">NLP Cleaning &amp; TF-IDF</div>
+                <div class="arch-arrow">&rarr;</div>
+                <div class="arch-step">Logistic Regression (<code>model.pkl</code>)</div>
+                <div class="arch-arrow">&rarr;</div>
+                <div class="arch-step">REAL / FAKE + Confidence</div>
+            </div>
+        </section>
+
+        <section class="card two-col">
+            <div>
+                <h2>4. Advantages</h2>
+                <ul class="about-list">
+                    <li>Fast, real-time classification in milliseconds.</li>
+                    <li>Interpretable confidence scores using probability estimates.</li>
+                    <li>Lightweight architecture that runs on any standard laptop.</li>
+                    <li>Modular design supporting larger Kaggle datasets seamlessly.</li>
+                </ul>
+            </div>
+            <div>
+                <h2>5. Limitations &amp; Future Scope</h2>
+                <ul class="about-list">
+                    <li>Classical TF-IDF models rely on word patterns rather than live fact-checking.</li>
+                    <li>Future scope: integrate transformer models (BERT / RoBERTa).</li>
+                    <li>Add URL scraping to verify live news links automatically.</li>
+                    <li>Support multilingual fake news detection.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>BTech CSE Mini Project &middot; Fake News Detection Using Machine Learning &amp; NLP</p>
+    </footer>
+</body>
+</html>
